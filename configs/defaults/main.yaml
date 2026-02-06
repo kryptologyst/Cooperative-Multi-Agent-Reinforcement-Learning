@@ -1,0 +1,48 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - algorithm: dqn
+  - environment: cooperative_gridworld
+  - training: default
+
+# Experiment configuration
+experiment_name: "cooperative_marl_experiment"
+seed: 42
+device: "auto"
+
+# Logging configuration
+wandb:
+  project: "cooperative-marl"
+  entity: null
+  tags: ["marl", "cooperative", "research"]
+
+tensorboard:
+  log_dir: "./logs"
+  enabled: true
+
+# Checkpointing
+checkpoint:
+  save_freq: 50000
+  checkpoint_dir: "./checkpoints"
+  save_best: true
+  save_last: true
+
+# Evaluation
+evaluation:
+  eval_freq: 10000
+  eval_episodes: 10
+  eval_render: false
+  save_trajectories: false
+
+# Safety and reproducibility
+safety:
+  max_wall_clock_time: 3600  # 1 hour
+  deterministic: true
+  reproducible: true
+
+# Disclaimer
+disclaimer: |
+  WARNING: This software is for research and educational purposes only.
+  It is NOT intended for production control of real-world systems.
+  Use at your own risk.
